@@ -16,7 +16,14 @@ const ResumeContext = createContext<ResumeContextType | undefined>(undefined);
 export const ResumeProvider = ({ children }: { children: ReactNode }) => {
   const [data, setData] = useState<ResumeData>(() => {
     const saved = localStorage.getItem('resume-data');
-    return saved ? JSON.parse(saved) : INITIAL_DATA;
+    if (!saved) return INITIAL_DATA;
+    try {
+      const parsed = JSON.parse(saved);
+      // Merge with INITIAL_DATA to ensure new fields are present
+      return { ...INITIAL_DATA, ...parsed };
+    } catch (e) {
+      return INITIAL_DATA;
+    }
   });
 
   const [template, setTemplate] = useState<TemplateId>(() => {

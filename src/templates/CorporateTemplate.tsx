@@ -99,8 +99,58 @@ export const CorporateTemplate = ({ data, theme }: { data: ResumeData; theme: Th
               </div>
             </section>
           )}
+
+          {data.achievements.length > 0 && (
+            <section>
+              <h2 className="text-lg font-black uppercase border-b-2 mb-4 pb-1" style={{ color: theme.primary, borderColor: theme.primary }}>
+                Achievements
+              </h2>
+              <ul className="list-disc list-inside text-sm space-y-1 opacity-80">
+                {data.achievements.map((ach, i) => ach && <li key={i}>{ach}</li>)}
+              </ul>
+            </section>
+          )}
+
+          {data.extraActivities.length > 0 && (
+            <section>
+              <h2 className="text-lg font-black uppercase border-b-2 mb-4 pb-1" style={{ color: theme.primary, borderColor: theme.primary }}>
+                Activities
+              </h2>
+              <ul className="list-disc list-inside text-sm space-y-1 opacity-80">
+                {data.extraActivities.map((act, i) => act && <li key={i}>{act}</li>)}
+              </ul>
+            </section>
+          )}
         </div>
       </div>
+
+      {data.projects.length > 0 && (
+        <section>
+          <h2 className="text-lg font-black uppercase border-b-2 mb-4 pb-1" style={{ color: theme.primary, borderColor: theme.primary }}>
+            Key Projects
+          </h2>
+          <div className="grid grid-cols-2 gap-10">
+            {data.projects.map(project => (
+              <div key={project.id}>
+                <div className="flex justify-between font-bold mb-1">
+                  <h3 className="uppercase">{project.name}</h3>
+                  {project.link && <span className="text-[10px] opacity-40">{project.link}</span>}
+                </div>
+                <p className="text-sm opacity-80 text-justify leading-relaxed">{project.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {data.customSections.map(s => (
+        <section key={s.id}>
+          <h2 className="text-lg font-black uppercase border-b-2 mb-4 pb-1" style={{ color: theme.primary, borderColor: theme.primary }}>
+            {s.title}
+          </h2>
+          <p className="text-sm leading-relaxed whitespace-pre-line text-justify">{s.content}</p>
+        </section>
+      ))}
     </div>
   );
 };

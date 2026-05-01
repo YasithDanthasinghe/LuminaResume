@@ -48,6 +48,34 @@ export const DeveloperTemplate = ({ data, theme }: { data: ResumeData; theme: Th
               ))}
             </div>
           </section>
+
+          {data.projects.length > 0 && (
+            <section>
+              <h2 className="text-lg font-bold border-b mb-4 pb-1 flex items-center gap-2">
+                <span className="text-blue-500">##</span> projects
+              </h2>
+              <div className="flex flex-col gap-6">
+                {data.projects.map((project) => (
+                  <div key={project.id}>
+                    <div className="flex justify-between items-baseline mb-1">
+                      <h3 className="text-sm font-bold text-blue-400">./{project.name.toLowerCase().replace(/\s+/g, '_')}</h3>
+                      {project.link && <span className="text-[10px] opacity-40">{project.link}</span>}
+                    </div>
+                    <p className="text-xs opacity-70 leading-relaxed">{project.description}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {data.customSections.map(s => (
+            <section key={s.id}>
+              <h2 className="text-lg font-bold border-b mb-4 pb-1 flex items-center gap-2">
+                <span className="text-blue-500">##</span> {s.title.toLowerCase().replace(/\s+/g, '_')}
+              </h2>
+              <p className="text-xs opacity-70 leading-relaxed whitespace-pre-line">{s.content}</p>
+            </section>
+          ))}
         </div>
 
         <div className="col-span-4 flex flex-col gap-8">
@@ -55,8 +83,9 @@ export const DeveloperTemplate = ({ data, theme }: { data: ResumeData; theme: Th
             <h2 className="text-lg font-bold border-b mb-4 pb-1 flex items-center gap-2">
               <span className="text-blue-500">##</span> summary
             </h2>
-            <p className="text-sm leading-relaxed opacity-70 p-4 bg-slate-100 rounded-lg italic select-all border border-slate-200">
-              "{data.personalInfo.summary}"
+            <p className="text-sm leading-relaxed opacity-70 p-4 bg-slate-100/50 rounded flex flex-col gap-1 border-l-2" style={{ borderColor: theme.primary }}>
+               <span className="text-[10px] text-blue-500 opacity-50 uppercase font-black tracking-widest">About Me</span>
+              {data.personalInfo.summary}
             </p>
           </section>
 
@@ -75,17 +104,64 @@ export const DeveloperTemplate = ({ data, theme }: { data: ResumeData; theme: Th
               ))}
             </div>
           </section>
+
+          {data.languages.length > 0 && (
+             <section>
+              <h2 className="text-lg font-bold border-b mb-4 pb-1 flex items-center gap-2">
+                <span className="text-blue-500">##</span> languages
+              </h2>
+              <div className="flex flex-col gap-2">
+                {data.languages.map(l => (
+                  <div key={l.id} className="flex justify-between items-center text-xs">
+                    <span className="font-bold">{l.name}</span>
+                    <span className="opacity-40 uppercase text-[10px]">{l.proficiency}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
           
-          <section>
-             <h2 className="text-lg font-bold border-b mb-4 pb-1 flex items-center gap-2">
-              <span className="text-blue-500">##</span> tech_stack
-            </h2>
-            <div className="text-[10px] grid grid-cols-5 gap-1 opacity-20">
-              {Array.from({length: 40}).map((_, i) => (
-                 <div key={i} className="h-4 bg-slate-200 rounded-sm" style={{ opacity: Math.random() }} />
-              ))}
-            </div>
-          </section>
+          {data.certifications.length > 0 && (
+            <section>
+              <h2 className="text-lg font-bold border-b mb-4 pb-1 flex items-center gap-2">
+                <span className="text-blue-500">##</span> certifications
+              </h2>
+              <div className="flex flex-col gap-4">
+                {data.certifications.map(c => (
+                  <div key={c.id}>
+                    <p className="text-xs font-bold">{c.name}</p>
+                    <p className="text-[10px] opacity-40 uppercase tracking-tighter">{c.issuer} | {c.date}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {(data.achievements.length > 0 || data.extraActivities.length > 0) && (
+            <section>
+              <h2 className="text-lg font-bold border-b mb-4 pb-1 flex items-center gap-2">
+                <span className="text-blue-500">##</span> info
+              </h2>
+              <div className="flex flex-col gap-4 text-xs opacity-70">
+                {data.achievements.length > 0 && (
+                  <div>
+                    <h4 className="font-black text-[10px] uppercase opacity-40 mb-1">Achievements</h4>
+                    <ul className="space-y-1">
+                      {data.achievements.map((ach, i) => <li key={i} className="flex gap-2"><span>-</span> {ach}</li>)}
+                    </ul>
+                  </div>
+                )}
+                {data.extraActivities.length > 0 && (
+                  <div>
+                    <h4 className="font-black text-[10px] uppercase opacity-40 mb-1">Activities</h4>
+                    <ul className="space-y-1">
+                      {data.extraActivities.map((act, i) => <li key={i} className="flex gap-2"><span>-</span> {act}</li>)}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
         </div>
       </div>
     </div>

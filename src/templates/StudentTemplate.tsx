@@ -33,32 +33,102 @@ export const StudentTemplate = ({ data, theme }: { data: ResumeData; theme: Them
 
         <section>
           <h2 className="text-sm font-black uppercase tracking-widest mb-4 inline-block bg-black text-white px-3 py-1" style={{ backgroundColor: theme.primary }}>Projects & Skills</h2>
-          <div className="grid grid-cols-2 gap-8">
+          <div className="flex flex-col gap-6">
             <div className="flex flex-wrap gap-2">
               {data.skills.map(s => (
                 <span key={s.id} className="px-3 py-1 bg-slate-100 text-xs font-bold rounded" style={{ color: theme.primary }}>{s.name}</span>
               ))}
             </div>
-            <p className="text-sm italic opacity-70 leading-relaxed">
-              {data.personalInfo.summary}
-            </p>
+            
+            {data.projects.length > 0 && (
+              <div className="grid grid-cols-1 gap-4">
+                {data.projects.map((project) => (
+                  <div key={project.id} className="border-l-2 pl-4 py-1" style={{ borderColor: theme.accent + '40' }}>
+                    <div className="flex justify-between items-center mb-1">
+                      <h3 className="font-bold text-sm uppercase">{project.name}</h3>
+                      {project.link && <span className="text-[10px] opacity-40">{project.link}</span>}
+                    </div>
+                    <p className="text-xs opacity-70 italic">{project.description}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
-        <section>
-          <h2 className="text-sm font-black uppercase tracking-widest mb-4 inline-block bg-black text-white px-3 py-1" style={{ backgroundColor: theme.primary }}>Experience / Internships</h2>
-          <div className="flex flex-col gap-6">
-            {data.experience.map((exp) => (
-              <div key={exp.id}>
-                <div className="flex justify-between font-bold text-base mb-1">
-                  <span>{exp.position} | {exp.company}</span>
-                  <span className="opacity-40 text-sm">{exp.startDate} - {exp.endDate}</span>
+        {data.experience.length > 0 && (
+          <section>
+            <h2 className="text-sm font-black uppercase tracking-widest mb-4 inline-block bg-black text-white px-3 py-1" style={{ backgroundColor: theme.primary }}>Experience / Internships</h2>
+            <div className="flex flex-col gap-6">
+              {data.experience.map((exp) => (
+                <div key={exp.id}>
+                  <div className="flex justify-between font-bold text-base mb-1">
+                    <span>{exp.position} | {exp.company}</span>
+                    <span className="opacity-40 text-sm">{exp.startDate} - {exp.endDate}</span>
+                  </div>
+                  <p className="text-sm opacity-80">{exp.description}</p>
                 </div>
-                <p className="text-sm opacity-80">{exp.description}</p>
-              </div>
-            ))}
+              ))}
+            </div>
+          </section>
+        )}
+
+        {(data.achievements.length > 0 || data.extraActivities.length > 0 || data.certifications.length > 0) && (
+          <div className="grid grid-cols-2 gap-10">
+            {data.certifications.length > 0 && (
+              <section>
+                <h2 className="text-sm font-black uppercase tracking-widest mb-4 inline-block bg-black text-white px-3 py-1" style={{ backgroundColor: theme.primary }}>Certifications</h2>
+                <div className="flex flex-col gap-3">
+                  {data.certifications.map(c => (
+                    <div key={c.id}>
+                      <p className="text-sm font-bold">{c.name}</p>
+                      <p className="text-[10px] opacity-60">{c.issuer} • {c.date}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {data.languages.length > 0 && (
+              <section>
+                <h2 className="text-sm font-black uppercase tracking-widest mb-4 inline-block bg-black text-white px-3 py-1" style={{ backgroundColor: theme.primary }}>Languages</h2>
+                <div className="flex flex-wrap gap-x-4 gap-y-2">
+                  {data.languages.map(l => (
+                    <div key={l.id} className="flex flex-col">
+                      <span className="text-sm font-bold">{l.name}</span>
+                      <span className="text-[10px] opacity-50 uppercase">{l.proficiency}</span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {data.achievements.length > 0 && (
+              <section>
+                <h2 className="text-sm font-black uppercase tracking-widest mb-4 inline-block bg-black text-white px-3 py-1" style={{ backgroundColor: theme.primary }}>Achievements</h2>
+                <ul className="list-disc list-inside text-sm space-y-1 opacity-80">
+                  {data.achievements.map((ach, i) => ach && <li key={i}>{ach}</li>)}
+                </ul>
+              </section>
+            )}
+
+            {data.extraActivities.length > 0 && (
+              <section>
+                <h2 className="text-sm font-black uppercase tracking-widest mb-4 inline-block bg-black text-white px-3 py-1" style={{ backgroundColor: theme.primary }}>Activities</h2>
+                <ul className="list-disc list-inside text-sm space-y-1 opacity-80">
+                  {data.extraActivities.map((act, i) => act && <li key={i}>{act}</li>)}
+                </ul>
+              </section>
+            )}
           </div>
-        </section>
+        )}
+
+        {data.customSections.map(s => (
+          <section key={s.id}>
+            <h2 className="text-sm font-black uppercase tracking-widest mb-4 inline-block bg-black text-white px-3 py-1" style={{ backgroundColor: theme.primary }}>{s.title}</h2>
+            <p className="text-sm opacity-80 whitespace-pre-line">{s.content}</p>
+          </section>
+        ))}
       </div>
     </div>
   );

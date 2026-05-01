@@ -45,6 +45,12 @@ export interface Language {
   proficiency: string;
 }
 
+export interface CustomSection {
+  id: string;
+  title: string;
+  content: string;
+}
+
 export interface ResumeData {
   personalInfo: {
     fullName: string;
@@ -63,6 +69,8 @@ export interface ResumeData {
   certifications: Certification[];
   languages: Language[];
   achievements: string[];
+  extraActivities: string[];
+  customSections: CustomSection[];
 }
 
 export type TemplateId = 

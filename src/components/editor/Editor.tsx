@@ -1,12 +1,31 @@
 import { useState } from 'react';
 import { useResume } from '../../context/ResumeContext';
-import { ChevronDown, ChevronUp, User, Briefcase, GraduationCap, Code, Globe, Award, Settings } from 'lucide-react';
+import { 
+  ChevronDown, 
+  ChevronUp, 
+  User, 
+  Briefcase, 
+  GraduationCap, 
+  Code, 
+  Globe, 
+  Award, 
+  Settings,
+  Folder,
+  Trophy,
+  Heart,
+  PlusCircle
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '../../lib/utils';
 import { PersonalInfo } from './PersonalInfo';
 import { ExperienceSection } from './ExperienceSection';
 import { EducationSection } from './EducationSection';
 import { SkillsSection } from './SkillsSection';
+import { ProjectsSection } from './ProjectsSection';
+import { CertificationsSection } from './CertificationsSection';
+import { LanguagesSection } from './LanguagesSection';
+import { GenericListSection } from './GenericListSection';
+import { CustomSectionsEditor } from './CustomSectionsEditor';
 import { AdBanner } from '../ads/AdBanner';
 
 const SECTIONS = [
@@ -14,6 +33,22 @@ const SECTIONS = [
   { id: 'experience', title: 'Work Experience', icon: Briefcase, component: ExperienceSection },
   { id: 'education', title: 'Education', icon: GraduationCap, component: EducationSection },
   { id: 'skills', title: 'Skills', icon: Code, component: SkillsSection },
+  { id: 'projects', title: 'Projects', icon: Folder, component: ProjectsSection },
+  { id: 'certifications', title: 'Certifications', icon: Award, component: CertificationsSection },
+  { id: 'languages', title: 'Languages', icon: Globe, component: LanguagesSection },
+  { 
+    id: 'achievements', 
+    title: 'Achievements', 
+    icon: Trophy, 
+    component: () => <GenericListSection field="achievements" placeholder="e.g. Employee of the Month" buttonText="Add Achievement" /> 
+  },
+  { 
+    id: 'extraActivities', 
+    title: 'Extra Activities', 
+    icon: Heart, 
+    component: () => <GenericListSection field="extraActivities" placeholder="e.g. Volunteer Firefighter" buttonText="Add Activity" /> 
+  },
+  { id: 'custom', title: 'Custom Sections', icon: PlusCircle, component: CustomSectionsEditor },
 ];
 
 export const Editor = () => {
@@ -30,7 +65,12 @@ export const Editor = () => {
           <h2 className="text-xl font-bold tracking-tight text-zinc-900">Builder</h2>
           <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">SaaS Dashboard</p>
         </div>
-        <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">85% COMPLETE</span>
+        <div className="flex flex-col items-end gap-1">
+          <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">RESUME PROGRESS</span>
+          <div className="w-32 h-1 bg-zinc-200 rounded-full overflow-hidden">
+            <div className="h-full bg-blue-500 w-[85%]" />
+          </div>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
@@ -38,7 +78,7 @@ export const Editor = () => {
           const Icon = section.icon;
           const Component = section.component;
           const isOpen = activeSection === section.id;
-          const isLarge = section.id === 'personal' || section.id === 'experience';
+          const isLarge = section.id === 'personal' || section.id === 'experience' || section.id === 'projects' || section.id === 'custom';
 
           return (
             <div 

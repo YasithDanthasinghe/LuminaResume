@@ -113,4 +113,6 @@ export const INITIAL_DATA = {
   certifications: [],
   languages: [],
   achievements: [],
+  extraActivities: [],
+  customSections: [],
 };

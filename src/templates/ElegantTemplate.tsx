@@ -71,6 +71,59 @@ export const ElegantTemplate = ({ data, theme }: { data: ResumeData; theme: Them
           </div>
         </section>
       </div>
+
+      {data.projects.length > 0 && (
+        <section className="text-left mt-10">
+          <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-center mb-10 border-b pb-4 opacity-40">Featured Projects</h2>
+          <div className="grid grid-cols-2 gap-12">
+            {data.projects.map((project) => (
+              <div key={project.id} className="flex flex-col gap-2">
+                <h3 className="text-lg font-medium tracking-tight" style={{ color: theme.primary }}>{project.name}</h3>
+                {project.link && <p className="text-[10px] opacity-40 italic tracking-wider">{project.link}</p>}
+                <p className="text-sm opacity-80 leading-relaxed">{project.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {(data.certifications.length > 0 || data.languages.length > 0) && (
+        <div className="grid grid-cols-2 gap-16 text-left mt-10">
+          {data.certifications.length > 0 && (
+            <section>
+              <h2 className="text-sm font-bold uppercase tracking-[0.3em] mb-8 border-b pb-4 opacity-40 text-center">Certifications</h2>
+              <div className="flex flex-col gap-4 text-center">
+                {data.certifications.map(c => (
+                  <div key={c.id}>
+                    <p className="text-base font-medium" style={{ color: theme.primary }}>{c.name}</p>
+                    <p className="text-xs opacity-50 uppercase tracking-widest">{c.issuer} • {c.date}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+          {data.languages.length > 0 && (
+            <section>
+              <h2 className="text-sm font-bold uppercase tracking-[0.3em] mb-8 border-b pb-4 opacity-40 text-center">Languages</h2>
+              <div className="flex flex-wrap justify-center gap-6">
+                {data.languages.map(l => (
+                  <div key={l.id} className="text-center">
+                    <p className="text-base font-medium" style={{ color: theme.primary }}>{l.name}</p>
+                    <p className="text-[10px] opacity-40 uppercase tracking-[0.2em]">{l.proficiency}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
+
+      {data.customSections.map(s => (
+        <section key={s.id} className="text-left mt-10">
+          <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-center mb-8 border-b pb-4 opacity-40">{s.title}</h2>
+          <p className="text-sm text-center leading-relaxed whitespace-pre-line opacity-80 max-w-2xl mx-auto">{s.content}</p>
+        </section>
+      ))}
     </div>
   );
 };
